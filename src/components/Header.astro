@@ -1,0 +1,42 @@
+---
+import { nav, site } from '../data/site';
+import Logo from './Logo.astro';
+const path = Astro.url.pathname;
+const current = (href: string) => (path.startsWith(href) ? 'page' : undefined);
+---
+<header>
+  <div class="wrap bar">
+    <a class="brand" href="/" aria-label={`${site.name}, home`}><Logo /><span><b>Orvate</b><small>Consultancy Limited</small></span></a>
+    <nav class="desk" aria-label="Main">
+      {nav.map((n) => <a href={n.href} aria-current={current(n.href)}>{n.label}</a>)}
+    </nav>
+    <a class="btn cta" href="/contact/">Book a consultation</a>
+    <details class="mob">
+      <summary>Menu</summary>
+      <nav aria-label="Mobile">
+        {nav.map((n) => <a href={n.href} aria-current={current(n.href)}>{n.label}</a>)}
+        <a href="/contact/">Book a consultation</a>
+      </nav>
+    </details>
+  </div>
+</header>
+<style>
+  header { position: sticky; top: 0; z-index: 10; background: var(--paper); border-bottom: 1px solid var(--line); }
+  .bar { display: flex; align-items: center; gap: 2rem; min-height: 4.75rem; }
+  .brand { display: flex; align-items: center; gap: .6rem; line-height: 1; text-decoration: none; color: var(--ink); margin-right: auto; }
+  .brand b { display: block; font: 650 1.3rem/1 var(--head); letter-spacing: .2em; text-transform: uppercase; }
+  .brand small { display: block; font: 500 .66rem/1 var(--head); letter-spacing: .17em; text-transform: uppercase; color: var(--muted); margin-top: .3rem; }
+  .desk { display: flex; gap: 1.6rem; }
+  .desk a { text-decoration: none; font-weight: 500; font-size: .98rem; padding-block: .5rem; border-bottom: 2px solid transparent; }
+  .desk a:hover, .desk a[aria-current] { border-color: var(--red); }
+  .cta { min-height: 2.75rem; }
+  .mob { display: none; }
+  @media (max-width: 1100px) {
+    .desk, .cta { display: none; }
+    .mob { display: block; }
+    summary { list-style: none; cursor: pointer; font-weight: 600; padding: .6rem 1rem; border: 1px solid var(--line); border-radius: 3px; }
+    summary::-webkit-details-marker { display: none; }
+    .mob nav { position: absolute; left: 0; right: 0; top: 100%; background: var(--paper); border-bottom: 1px solid var(--line); padding: .5rem var(--gut) 1.5rem; display: grid; max-height: calc(100dvh - 5rem); overflow: auto; }
+    .mob nav a { font: 500 1.4rem/1.2 var(--head); text-decoration: none; padding: .8rem 0; border-bottom: 1px solid var(--line); }
+  }
+</style>

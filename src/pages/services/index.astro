@@ -1,0 +1,18 @@
+---
+import Base from '../../layouts/Base.astro';
+import Cards from '../../components/Cards.astro';
+import { services } from '../../data/services';
+const groups = [['accounting', 'Accounting services'], ['erp', 'ERPNext services']];
+---
+<Base title="Accounting and ERPNext Services in Africa | Orvate" description="Bookkeeping, payroll, tax, audit, ERPNext implementation, migration, training and support from Orvate Consultancy in Nairobi, serving businesses across Africa.">
+  <header class="wrap page-hero">
+    <h1>Accounting and ERPNext services</h1>
+    <p class="lead">Take the whole journey with us, or bring us in for the part that is stuck.</p>
+  </header>
+  {groups.map(([id, title]) => (
+    <section class="wrap" style="padding-bottom: var(--sec)">
+      <h2 style="margin-bottom: 2.5rem">{title}</h2>
+      <Cards items={services.filter((s) => s.group === id).map((s) => ({ href: `/services/${s.slug}/`, image: s.image, title: s.title, text: s.short }))} />
+    </section>
+  ))}
+</Base>

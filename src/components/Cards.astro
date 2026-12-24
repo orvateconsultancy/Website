@@ -1,0 +1,21 @@
+---
+import Photo from './Photo.astro';
+interface Props { items: { href: string; image: string; title: string; text: string }[]; level?: 'h2' | 'h3'; }
+const { items, level: H = 'h3' } = Astro.props;
+---
+<ul class="cards">
+  {items.map((i) => (
+    <li><a href={i.href}>
+      <Photo name={i.image} alt="" sizes="(min-width: 1000px) 380px, (min-width: 640px) 50vw, 100vw" />
+      <H>{i.title}</H><p>{i.text}</p>
+    </a></li>
+  ))}
+</ul>
+<style>
+  .cards { display: grid; gap: 3rem 2rem; grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr)); }
+  a { display: block; text-decoration: none; }
+  a :global(img) { width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: cover; margin-bottom: 1.1rem; }
+  h2, h3 { font-size: 1.4rem; line-height: 1.25; margin-bottom: .4rem; transition: color .18s; }
+  a:hover h2, a:hover h3 { color: var(--blue); }
+  p { color: var(--muted); }
+</style>

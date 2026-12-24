@@ -1,0 +1,73 @@
+---
+import '../styles/global.css';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import { site } from '../data/site';
+
+interface Props { title: string; description?: string; schema?: object[]; noindex?: boolean; }
+const { title, description = site.description, schema = [], noindex = false } = Astro.props;
+const canonical = new URL(Astro.url.pathname, Astro.site);
+const image = new URL('/og.png', Astro.site);
+
+const org = {
+  '@type': 'ProfessionalService',
+  '@id': new URL('/#organization', Astro.site).href,
+  name: site.name,
+  url: new URL('/', Astro.site).href,
+  logo: new URL('/favicon.svg', Astro.site).href,
+  legalName: site.legalName,
+  foundingDate: site.founded,
+  sameAs: [site.linkedin, site.facebook],
+  image: image.href,
+  description: site.description,
+  email: site.email,
+  ...(site.phone && { telephone: site.phone }),
+  address: { '@type': 'PostalAddress', ...(site.street && { streetAddress: site.street }), addressLocality: site.city, postalCode: site.postalCode, addressCountry: site.countryCode },
+  areaServed: [{ '@type': 'Country', name: 'Kenya' }, { '@type': 'Place', name: 'East Africa' }, { '@type': 'Place', name: 'Africa' }],
+  knowsAbout: ['ERPNext', 'Frappe Framework', 'Enterprise resource planning'],
+};
+const parts = Astro.url.pathname.split('/').filter(Boolean);
+const crumbs = parts.length > 0 && {
+  '@type': 'BreadcrumbList',
+  itemListElement: ['', ...parts].map((_, i) => ({
+    '@type': 'ListItem',
+    position: i + 1,
+    name: i === 0 ? 'Home' : parts[i - 1].replace(/-/g, ' '),
+    item: new URL(i ? `/${parts.slice(0, i).join('/')}/` : '/', Astro.site).href,
+  })),
+};
+const ld = JSON.stringify({ '@context': 'https://schema.org', '@graph': [org, crumbs, ...schema].filter(Boolean) }).replace(/</g, '\\u003c');
+---
+<!doctype html>
+<html lang="en-KE">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    {noindex ? <meta name="robots" content="noindex" /> : <link rel="canonical" href={canonical} />}
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="en_KE" />
+    <meta property="og:site_name" content={site.name} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={image} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="theme-color" content="#f6f7f9" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="preload" href="/fonts/archivo-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/fonts/instrument-sans-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin />
+    <script type="application/ld+json" is:inline set:html={ld} />
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to content</a>
+    <Header />
+    <main id="main"><slot /></main>
+    <Footer />
+    <style>
+      .skip { position: absolute; left: -999px; }
+      .skip:focus { left: 1rem; top: 1rem; z-index: 20; background: var(--white); padding: .75rem 1rem; }
+    </style>
+  </body>
+</html>

@@ -1,0 +1,81 @@
+---
+// The signature piece: one order followed through the system. Pure HTML and CSS
+// (radio buttons), so it works without JavaScript. All figures are sample data.
+const steps = [
+  { key: 'Quotation', no: 'QTN-0041', who: 'Sales', note: 'A customer asks for 40 office chairs. Sales sends a price from the agreed price list.', rows: [['Stock', 'No change yet'], ['Accounts', 'No entry yet']] },
+  { key: 'Sales order', no: 'SO-0028', who: 'Sales', note: 'The customer accepts. The order is created from the quotation, with nothing retyped.', rows: [['Stock', '40 chairs reserved'], ['Accounts', 'No entry yet']] },
+  { key: 'Delivery', no: 'DN-0019', who: 'Stores', note: 'Stores picks and dispatches. The shelf count and the cost of goods move together.', rows: [['Stock', '40 chairs out'], ['Accounts', 'Cost of goods sold 240,000']] },
+  { key: 'Invoice', no: 'SINV-0033', who: 'Accounts', note: 'Accounts bills exactly what was delivered. The amount owed appears on the customer at once.', rows: [['Sales', '380,000'], ['VAT', '60,800'], ['Receivable', '440,800 due in 30 days']] },
+  { key: 'Payment', no: 'PAY-0022', who: 'Accounts', note: 'The bank transfer arrives and is matched to the invoice. The order is closed, and the margin is known.', rows: [['Receivable', 'Cleared'], ['Gross margin', '140,000']] },
+];
+---
+<fieldset class="trail">
+  <legend>Follow one order through ERPNext. Select a step.</legend>
+  {steps.map((s, i) => <input type="radio" name="step" id={`step${i}`} checked={i === 0} />)}
+  <ol class="steps">
+    {steps.map((s, i) => <li><label for={`step${i}`}><span class="dot"></span>{s.key}</label></li>)}
+  </ol>
+  <div class="panels">
+    {steps.map((s) => (
+      <div class="panel">
+        <div class="doc">
+          <p class="who">{s.who} team</p>
+          <h3>{s.key} <span>{s.no}</span></h3>
+          <p class="note">{s.note}</p>
+        </div>
+        <dl>{s.rows.map(([k, v]) => <div><dt>{k}</dt><dd>{v}</dd></div>)}</dl>
+      </div>
+    ))}
+  </div>
+  <p class="sample">Illustration with sample figures.</p>
+</fieldset>
+<style>
+  .trail { margin: 0; padding: clamp(1.25rem, 3vw, 2.5rem); border: 1px solid var(--line); border-radius: 6px; background: var(--white); box-shadow: 0 30px 60px -45px rgb(11 42 33 / .45); min-width: 0; }
+  legend { float: left; width: 100%; font: 400 1.35rem/1.3 var(--head); margin-bottom: 1.75rem; padding: 0; }
+  input { position: absolute; opacity: 0; pointer-events: none; }
+  .steps { clear: both; list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(5, 1fr); }
+  label { display: block; cursor: pointer; font-weight: 600; font-size: .95rem; color: var(--muted); padding-bottom: .5rem; }
+  label:hover { color: var(--ink); }
+  .dot { display: block; position: relative; height: 14px; margin-bottom: .75rem; }
+  .dot::before { content: ''; position: absolute; inset: 6px 0 auto; border-top: 2px solid var(--line); }
+  .dot::after { content: ''; position: absolute; left: 0; top: 0; width: 14px; height: 14px; border-radius: 50%; background: var(--white); border: 2px solid var(--blue); box-sizing: border-box; }
+  li:last-child .dot::before { display: none; }
+  .panels { display: grid; margin-top: 1.5rem; border-top: 1px solid var(--line); }
+  .panel { grid-area: 1 / 1; visibility: hidden; opacity: 0; display: grid; gap: 1.5rem 4rem; padding-top: 1.75rem; transition: opacity .25s; }
+  @media (min-width: 800px) { .panel { grid-template-columns: 1.1fr 1fr; } }
+  .who { font-size: .9rem; font-weight: 600; color: var(--red-ink); }
+  h3 { font-size: 2rem; margin: .2rem 0 .75rem; }
+  h3 span { font: 500 .9rem var(--sans); color: var(--muted); letter-spacing: 0; margin-left: .5rem; white-space: nowrap; }
+  .note { color: var(--muted); max-width: 30em; }
+  dl { margin: 0; align-self: center; }
+  dl div { display: flex; justify-content: space-between; gap: 1.5rem; padding: 1rem 0; border-bottom: 1px solid var(--line); font-variant-numeric: tabular-nums; }
+  dt { color: var(--muted); }
+  dd { margin: 0; font-weight: 600; text-align: right; }
+  .sample { font-size: .85rem; color: var(--muted); margin-top: 1.25rem; }
+  @media (max-width: 640px) {
+    .steps { grid-template-columns: 1fr; }
+    label { display: flex; align-items: center; gap: .75rem; padding: .55rem 0; }
+    .dot { width: 14px; margin: 0; }
+    .dot::before { display: none; }
+  }
+  input:nth-of-type(1):checked ~ .panels .panel:nth-child(1),
+  input:nth-of-type(2):checked ~ .panels .panel:nth-child(2),
+  input:nth-of-type(3):checked ~ .panels .panel:nth-child(3),
+  input:nth-of-type(4):checked ~ .panels .panel:nth-child(4),
+  input:nth-of-type(5):checked ~ .panels .panel:nth-child(5) { visibility: visible; opacity: 1; }
+  input:nth-of-type(1):checked ~ .steps li:nth-child(1) label,
+  input:nth-of-type(2):checked ~ .steps li:nth-child(2) label,
+  input:nth-of-type(3):checked ~ .steps li:nth-child(3) label,
+  input:nth-of-type(4):checked ~ .steps li:nth-child(4) label,
+  input:nth-of-type(5):checked ~ .steps li:nth-child(5) label { color: var(--ink); }
+  input:nth-of-type(1):checked ~ .steps li:nth-child(1) .dot::after,
+  input:nth-of-type(2):checked ~ .steps li:nth-child(2) .dot::after,
+  input:nth-of-type(3):checked ~ .steps li:nth-child(3) .dot::after,
+  input:nth-of-type(4):checked ~ .steps li:nth-child(4) .dot::after,
+  input:nth-of-type(5):checked ~ .steps li:nth-child(5) .dot::after { background: var(--red); border-color: var(--red); }
+  input:nth-of-type(1):focus-visible ~ .steps li:nth-child(1) label,
+  input:nth-of-type(2):focus-visible ~ .steps li:nth-child(2) label,
+  input:nth-of-type(3):focus-visible ~ .steps li:nth-child(3) label,
+  input:nth-of-type(4):focus-visible ~ .steps li:nth-child(4) label,
+  input:nth-of-type(5):focus-visible ~ .steps li:nth-child(5) label { outline: 3px solid var(--red); outline-offset: 2px; }
+</style>

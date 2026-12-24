@@ -1,0 +1,26 @@
+---
+const steps = [
+  ['Listen', 'We sit with the people who raise orders, receive goods and chase payments, and write down what really happens.', 'You get a process map and the problems ranked.'],
+  ['Design', 'We agree what the first phase covers, what waits, what it costs and when it lands.', 'You get a written scope, price and dates.'],
+  ['Build', 'We configure, migrate a copy of your data and test with your team in short rounds.', 'You get a working system to try before committing to a date.'],
+  ['Go live', 'We train by role, switch over at a quiet point and stay close through the first month-end.', 'You get closed books in the new system.'],
+  ['Support', 'We fix, upgrade and improve, with response times agreed in writing.', 'You get one owner for every question.'],
+];
+---
+<ol class="method">
+  {steps.map(([t, d, o], i) => (
+    <li><span class="n">{i + 1}</span><h3>{t}</h3><p>{d}</p><p class="out">{o}</p></li>
+  ))}
+</ol>
+<style>
+  .method { list-style: none; margin: 0; padding: 0; }
+  li { display: grid; grid-template-columns: 3.5rem 1fr; gap: .4rem 1rem; padding-block: 2rem; border-top: 1px solid var(--line); }
+  .n { grid-row: span 3; font: 600 2.75rem/1 var(--head); color: var(--red-ink); }
+  .out { font-weight: 600; }
+  p { color: var(--muted); }
+  p.out { color: var(--blue); }
+  @media (min-width: 900px) {
+    li { grid-template-columns: 5rem 12rem 1fr 18rem; column-gap: 2rem; align-items: baseline; }
+    .n { grid-row: auto; }
+  }
+</style>

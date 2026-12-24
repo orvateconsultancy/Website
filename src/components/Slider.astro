@@ -1,0 +1,58 @@
+---
+// A strip that glides right to left. CSS only; pauses on hover, keyboard focus or the button.
+import Photo from './Photo.astro';
+const items = [
+  ['papers', 'Bookkeeping', 'Books kept current', '/services/bookkeeping-financial-reporting/'],
+  ['warehouse', 'Stock and warehouses', 'Every branch on one ledger', '/industries/distribution-retail/'],
+  ['office', 'Payroll', 'People paid correctly', '/services/payroll/'],
+  ['team', 'ERPNext implementation', 'Built around your process', '/services/erpnext-implementation/'],
+  ['pharmacy', 'Point of sale', 'Counter sales, instantly posted', '/industries/healthcare/'],
+  ['factory', 'Manufacturing', 'Know what each batch costs', '/industries/manufacturing/'],
+  ['hall', 'Training', 'Your team, confident', '/services/training/'],
+  ['site', 'Projects', 'Budget against actual', '/industries/construction-projects/'],
+  ['writing', 'Support', 'One owner for every question', '/services/support/'],
+];
+---
+<div class="slider">
+  <input type="checkbox" id="pause" />
+  <div class="view">
+    <div class="track">
+      {[0, 1].map((copy) => (
+        <ul aria-hidden={copy ? 'true' : undefined}>
+          {items.map(([img, title, text, href]) => (
+            <li><a href={href} tabindex={copy ? -1 : undefined}>
+              <Photo name={img} alt="" sizes="300px" eager={copy === 0} />
+              <span><b>{title}</b><small>{text}</small></span>
+            </a></li>
+          ))}
+        </ul>
+      ))}
+    </div>
+  </div>
+  <label for="pause"><span class="off">Pause</span><span class="on">Play</span></label>
+</div>
+<style>
+  .slider { position: relative; }
+  .view { overflow: hidden; }
+  .track { display: flex; width: max-content; animation: glide 50s linear infinite; }
+  ul { display: flex; list-style: none; margin: 0; padding: 0; }
+  li { width: clamp(15rem, 22vw, 19rem); padding-right: 1rem; box-sizing: content-box; }
+  a { position: relative; display: block; height: 13rem; border-radius: 14px; overflow: hidden; color: #fff; text-decoration: none; background: var(--navy); border: 1px solid #ffffff30; }
+  a :global(img) { width: 100%; height: 100%; object-fit: cover; transition: transform .5s; }
+  a:hover :global(img) { transform: scale(1.06); }
+  a::after { content: ''; position: absolute; inset: 0; background: linear-gradient(transparent 30%, rgb(8 26 49 / .94)); }
+  a span { position: absolute; z-index: 1; left: 1rem; right: 1rem; bottom: .9rem; text-align: left; }
+  a b { display: block; font: 650 1.1rem/1.3 var(--head); }
+  small { color: var(--sky); font-size: .85rem; }
+  .view:hover .track, .view:focus-within .track, input:checked ~ .view .track { animation-play-state: paused; }
+  input { position: absolute; opacity: 0; width: 1px; height: 1px; }
+  label { display: block; width: max-content; margin: .9rem auto 0; cursor: pointer; padding: .35rem .9rem; border: 1px solid #ffffff50; border-radius: 99px; font-size: .8rem; font-weight: 600; }
+  input:focus-visible ~ label { outline: 3px solid #fff; }
+  .on, input:checked ~ label .off { display: none; }
+  input:checked ~ label .on { display: inline; }
+  @keyframes glide { to { transform: translateX(-50%); } }
+  @media (prefers-reduced-motion: reduce) {
+    .view { overflow-x: auto; }
+    ul[aria-hidden], label { display: none; }
+  }
+</style>

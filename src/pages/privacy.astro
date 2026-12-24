@@ -1,0 +1,14 @@
+---
+import Base from '../layouts/Base.astro';
+import { site } from '../data/site';
+---
+<Base title="Privacy | Orvate Consultancy" description="How Orvate Consultancy handles information sent through this website.">
+  <article class="wrap page-hero" style="max-width: 760px; padding-bottom: var(--sec)">
+    <h1>Privacy</h1>
+    <p class="lead">This website sets no cookies and runs no advertising or analytics trackers.</p>
+    <h2 style="font-size:1.9rem; margin: 2.5rem 0 1rem">What you send us</h2>
+    <p>When you contact us, we receive your name, email address, company and message. We use them to reply and to prepare any work you ask about. We do not sell them.</p>
+    <h2 style="font-size:1.9rem; margin: 2.5rem 0 1rem">Your choices</h2>
+    <p>You can ask to see, correct or delete what we hold about you by writing to <a href={`mailto:${site.email}`}>{site.email}</a>.</p>
+  </article>
+</Base>

@@ -1,0 +1,33 @@
+---
+import Base from '../layouts/Base.astro';
+import Photo from '../components/Photo.astro';
+import { location } from '../data/site';
+---
+<Base title="About Orvate Consultancy | Accountants and ERPNext Specialists for Africa" description="Founded in 2018 in Nairobi, Orvate Consultancy combines accounting, tax and advisory with ERPNext implementation.">
+  <header class="wrap page-hero media">
+    <div>
+      <h1>More than accountants</h1>
+      <p class="lead">We are your financial and digital transformation partner: end-to-end accounting consultancy and ERPNext implementation for businesses across Africa, based at {location}.</p>
+    </div>
+    <div class="shot"><Photo name="nairobi" alt="The Nairobi city skyline" eager /></div>
+  </header>
+  <section class="sec tint">
+    <div class="wrap">
+      <ul class="cols">
+        <li><h2>Who we are</h2><p>With a foundation in accounting, tax and financial advisory, we also set up, customise, train on and support ERPNext. Whether you are a startup looking for structure, an SME scaling operations or an established firm improving efficiency, we tailor the work to you.</p></li>
+        <li><h2>Our mission</h2><p>To deliver tailored accounting solutions that simplify complexity, ensure compliance and create value for clients through deep expertise and trusted partnerships.</p></li>
+        <li><h2>Our vision</h2><p>To lead the evolution of accounting consultancy by combining expertise, technology and insight to shape financially resilient businesses.</p></li>
+      </ul>
+    </div>
+  </section>
+  <section class="sec wrap">
+    <div class="head"><h2>What we hold ourselves to</h2><p class="lead">Four habits that shape every engagement.</p></div>
+    <ul class="cols">
+      <li><h3>Say what is true</h3><p>If ERPNext is a poor fit for part of your business, you will hear it before you pay for it.</p></li>
+      <li><h3>Put it in writing</h3><p>Scope, price, dates and response times are agreed on paper.</p></li>
+      <li><h3>Keep it simple</h3><p>The standard feature comes first. Custom work has to earn its place.</p></li>
+      <li><h3>Leave you capable</h3><p>Your team should understand its own system and never be held hostage by us.</p></li>
+    </ul>
+  </section>
+</Base>
+<style>.cols h2 { font-size: 1.5rem; margin-bottom: .75rem; }</style>

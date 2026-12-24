@@ -1,0 +1,40 @@
+---
+import Base from '../../layouts/Base.astro';
+import Photo from '../../components/Photo.astro';
+import Method from '../../components/Method.astro';
+import { industries } from '../../data/industries';
+export function getStaticPaths() {
+  return industries.map((s) => ({ params: { slug: s.slug }, props: { s } }));
+}
+const { s } = Astro.props;
+const name = s.slug === 'ngos' ? 'NGOs and institutes' : s.title.toLowerCase();
+---
+<Base title={`ERPNext for ${s.title} in Africa | Orvate`} description={`${s.short} ERPNext consultants in Nairobi.`}>
+  <header class="wrap page-hero media">
+    <div>
+    <p class="crumbs"><a href="/industries/">Industries</a></p>
+    <h1>ERPNext for {name}</h1>
+    <p class="lead">{s.lead}</p>
+    <div class="actions"><a class="btn" href="/contact/">Talk through your process</a></div>
+    </div>
+    <div class="shot"><Photo name={s.image} alt="" eager /></div>
+  </header>
+  <section class="sec rule">
+    <div class="wrap">
+      <div class="head"><h2>What usually hurts</h2></div>
+      <ul class="cols">{s.pains.map((p) => <li><h3>{p}</h3></li>)}</ul>
+    </div>
+  </section>
+  <section class="sec rule">
+    <div class="wrap">
+      <div class="head"><h2>Where ERPNext helps</h2><p class="lead">We confirm each of these against your own process before anything is promised.</p></div>
+      <ul class="cols">{s.fits.map(([t, d]) => <li><h3>{t}</h3><p>{d}</p></li>)}</ul>
+    </div>
+  </section>
+  <section class="sec tint">
+    <div class="wrap">
+      <div class="head"><h2>How we get you there</h2></div>
+      <Method />
+    </div>
+  </section>
+</Base>

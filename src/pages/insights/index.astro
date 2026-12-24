@@ -1,0 +1,14 @@
+---
+import Base from '../../layouts/Base.astro';
+import Cards from '../../components/Cards.astro';
+import { insights } from '../../data/insights';
+---
+<Base title="Accounting and ERP Guides | Orvate Consultancy" description="Practical guides on ERP implementation, migration, month-end close and eTIMS for businesses across Africa.">
+  <header class="wrap page-hero">
+    <h1>Insights</h1>
+    <p class="lead">Practical guides on accounting and ERP for businesses across Africa.</p>
+  </header>
+  <div class="wrap" style="padding-bottom: var(--sec)">
+    <Cards level="h2" items={insights.map((s) => ({ href: `/insights/${s.slug}/`, image: s.image, title: s.title, text: s.description }))} />
+  </div>
+</Base>

@@ -1,0 +1,16 @@
+---
+import Base from '../layouts/Base.astro';
+import OrderTrail from '../components/OrderTrail.astro';
+import { modules } from '../data/modules';
+---
+<Base title="ERPNext Modules Explained | Orvate Consultancy" description="What ERPNext does: accounting, selling, buying, stock, manufacturing, CRM, projects, assets, quality, support, HR and point of sale.">
+  <header class="wrap page-hero">
+    <h1>ERPNext: the whole company in <em>one</em> system</h1>
+    <p class="lead">Open-source ERP with no per-user licence fee. Start with the modules you need and switch on others when you are ready.</p>
+  </header>
+  <div class="wrap"><OrderTrail /></div>
+  <section class="sec wrap">
+    <div class="head"><h2>The modules</h2><p class="lead">All of them read and write the same records.</p></div>
+    <ul class="cols">{modules.map(([t, d]) => <li><h3>{t}</h3><p>{d}</p></li>)}</ul>
+  </section>
+</Base>

@@ -1,0 +1,14 @@
+---
+import Base from '../layouts/Base.astro';
+import credits from '../data/credits.json';
+---
+<Base title="Photo Credits | Orvate Consultancy" description="Sources and licences for photographs used on this website." noindex>
+  <article class="wrap page-hero" style="max-width: 760px; padding-bottom: var(--sec)">
+    <h1>Photo credits</h1>
+    <p class="lead">Photographs are openly licensed and have been resized and cropped. People shown are not Orvate staff or clients, and their appearance does not imply endorsement.</p>
+    <p style="margin-top: 1.5rem">ERPNext screenshots are from the <a href="https://github.com/frappe/erpnext" rel="noopener">ERPNext project</a> and <a href="https://frappe.io/erpnext" rel="noopener">Frappe’s website</a>. ERPNext is a trademark of Frappe Technologies.</p>
+    <ul class="checks" style="margin-top: 2.5rem">
+      {credits.map((c) => <li><a href={c.source} rel="noopener">{c.name}</a> by {c.by}, {c.licence}</li>)}
+    </ul>
+  </article>
+</Base>

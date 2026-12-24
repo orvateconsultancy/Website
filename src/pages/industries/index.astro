@@ -1,0 +1,14 @@
+---
+import Base from '../../layouts/Base.astro';
+import Cards from '../../components/Cards.astro';
+import { industries } from '../../data/industries';
+---
+<Base title="ERPNext for Your Industry | Orvate Consultancy" description="ERPNext for agriculture and export, NGOs, manufacturing, distribution, construction, healthcare, education and professional services in Kenya.">
+  <header class="wrap page-hero">
+    <h1>Set up for the way your industry works</h1>
+    <p class="lead">The same core system, configured differently for a packhouse, a shop counter or a donor-funded programme.</p>
+  </header>
+  <div class="wrap" style="padding-bottom: var(--sec)">
+    <Cards level="h2" items={industries.map((s) => ({ href: `/industries/${s.slug}/`, image: s.image, title: s.title, text: s.short }))} />
+  </div>
+</Base>

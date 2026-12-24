@@ -1,0 +1,30 @@
+---
+import Base from '../../layouts/Base.astro';
+import Photo from '../../components/Photo.astro';
+import { insights } from '../../data/insights';
+import { site } from '../../data/site';
+export function getStaticPaths() {
+  return insights.map((a) => ({ params: { slug: a.slug }, props: { a } }));
+}
+const { a } = Astro.props;
+const schema = [{ '@type': 'Article', headline: a.title, description: a.description, author: { '@type': 'Organization', name: site.name }, publisher: { '@type': 'Organization', name: site.name } }];
+---
+<Base title={`${a.title} | Orvate`} description={a.description} schema={schema}>
+  <article class="wrap">
+    <header class="page-hero">
+      <p class="crumbs"><a href="/insights/">Insights</a></p>
+      <h1>{a.title}</h1>
+      <p class="lead">{a.description}</p>
+    </header>
+    <div class="shot"><Photo name={a.image} alt="" eager sizes="(min-width: 800px) 760px, 100vw" /></div>
+    {a.sections.map(([h, p]) => (<section><h2>{h}</h2><p>{p}</p></section>))}
+    <p class="end">Want a second pair of eyes on your own process? <a href="/contact/">Talk to us</a>.</p>
+  </article>
+</Base>
+<style>
+  article { max-width: 760px; padding-bottom: var(--sec); }
+  h1 { font-size: clamp(2.1rem, 4.5vw, 3.25rem); }
+  section { margin-top: 2.75rem; }
+  h2 { font-size: 1.55rem; margin-bottom: .75rem; }
+  .end { margin-top: 3rem; padding-top: 1.5rem; border-top: 2px solid var(--ink); }
+</style>

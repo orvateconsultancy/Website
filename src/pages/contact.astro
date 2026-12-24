@@ -1,0 +1,54 @@
+---
+import Base from '../layouts/Base.astro';
+import { site, location } from '../data/site';
+import { services } from '../data/services';
+const action = site.formEndpoint || `mailto:${site.email}`;
+---
+<Base title="Contact Orvate Consultancy, Nairobi | ERPNext Consultation" description="Tell Orvate Consultancy about your business and the process you want to fix.">
+  <div class="wrap grid">
+    <div>
+      <h1>Let’s talk about your business</h1>
+      <p class="lead">A few lines are enough. Say what you do and where the work gets stuck.</p>
+      <ul class="direct">
+        <li>Email <a href={`mailto:${site.email}`}>{site.email}</a></li>
+        {site.phone && <li>Phone <a href={`tel:${site.phone.replace(/\s/g, '')}`}>{site.phone}</a></li>}
+        {site.whatsapp && <li><a href={`https://wa.me/${site.whatsapp}`}>Message us on WhatsApp</a></li>}
+        <li>{location}</li>
+        <li>{site.hours}</li>
+      </ul>
+    </div>
+    <form id="contact" action={action} method="post" enctype={site.formEndpoint ? undefined : 'text/plain'} data-mail={site.formEndpoint ? undefined : site.email}>
+      <label>Your name<input name="name" autocomplete="name" required /></label>
+      <label>Work email<input name="email" type="email" autocomplete="email" required /></label>
+      <label>Company<input name="company" autocomplete="organization" /></label>
+      <label>What do you need?
+        <select name="service">{services.map((s) => <option>{s.title}</option>)}<option>Something else</option></select>
+      </label>
+      <label>Tell us more<textarea name="message" rows="5" required></textarea></label>
+      <button class="btn red" type="submit">{site.formEndpoint ? 'Send message' : 'Open email to send'}</button>
+    </form>
+  </div>
+</Base>
+<script>
+  // Without a form service, build a tidy email draft from the fields.
+  const form = document.querySelector<HTMLFormElement>('#contact[data-mail]');
+  form?.addEventListener('submit', (e) => {
+    e.preventDefault();
+    const d = Object.fromEntries(new FormData(form)) as Record<string, string>;
+    const body = `${d.message}\n\n${d.name}\n${d.company}\n${d.email}`;
+    location.href = `mailto:${form.dataset.mail}?subject=${encodeURIComponent('Enquiry: ' + d.service)}&body=${encodeURIComponent(body)}`;
+  });
+</script>
+<style>
+  .grid { display: grid; gap: 3rem 5rem; padding-block: clamp(3.5rem, 8vw, 6.5rem) var(--sec); }
+  @media (min-width: 900px) { .grid { grid-template-columns: 1fr 1fr; align-items: start; } }
+  h1 { font-size: clamp(2.75rem, 5.5vw, 4.5rem); }
+  .lead { margin-top: 1.5rem; }
+  .direct { margin-top: 2.5rem; }
+  .direct li { padding: .9rem 0; border-top: 1px solid var(--line); }
+  form { display: grid; gap: 1.25rem; background: var(--white); border: 1px solid var(--line); border-radius: 6px; padding: clamp(1.25rem, 3vw, 2.5rem); }
+  label { display: grid; gap: .4rem; font-weight: 600; font-size: .95rem; }
+  input, select, textarea { font: 400 1rem var(--sans); color: var(--ink); background: var(--paper); border: 1px solid #b9c0b6; border-radius: 3px; padding: .8rem; min-height: 3rem; width: 100%; }
+  textarea { resize: vertical; }
+  .btn { justify-self: start; }
+</style>

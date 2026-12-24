@@ -1,0 +1,58 @@
+---
+import Base from '../../layouts/Base.astro';
+import { services } from '../../data/services';
+import Photo from '../../components/Photo.astro';
+import Method from '../../components/Method.astro';
+import { site } from '../../data/site';
+export function getStaticPaths() {
+  return services.map((s) => ({ params: { slug: s.slug }, props: { s } }));
+}
+const { s } = Astro.props;
+const schema = [{ '@type': 'Service', name: s.title, description: s.lead, provider: { '@type': 'Organization', name: site.name } }];
+---
+<Base title={`${s.title} in Africa | Orvate`} description={`${s.short} Orvate Consultancy, Nairobi.`} schema={schema}>
+  <header class="wrap page-hero media">
+    <div>
+      <p class="crumbs"><a href="/services/">Services</a></p>
+      <h1>{s.title}</h1>
+      <p class="lead">{s.lead}</p>
+      <div class="actions"><a class="btn red" href="/contact/">Discuss this with us</a></div>
+    </div>
+    <div class="shot"><Photo name={s.image} alt="" eager /></div>
+  </header>
+  <section class="sec rule">
+    <div class="wrap two">
+      <div><h2>The problem it solves</h2><p class="lead">{s.problem}</p></div>
+      <div>
+        <h3>What is included</h3>
+        <ul class="checks">{s.includes.map((i) => <li>{i}</li>)}</ul>
+        <p class="outcome">{s.outcome}</p>
+      </div>
+    </div>
+  </section>
+  {s.group === 'erp' && (
+    <section class="sec tint">
+      <div class="wrap">
+        <div class="head"><h2>How we deliver it</h2></div>
+        <Method />
+      </div>
+    </section>
+  )}
+  <section class="sec rule">
+    <div class="wrap">
+      <h2 style="margin-bottom:2rem">Other services</h2>
+      <ul class="rows">
+        {services.filter((o) => o.slug !== s.slug).map((o) => (
+          <li><a class="row" href={`/services/${o.slug}/`}><h3>{o.title}</h3><p class="muted">{o.short}</p><span class="arrow" aria-hidden="true">→</span></a></li>
+        ))}
+      </ul>
+    </div>
+  </section>
+</Base>
+<style>
+  .two { display: grid; gap: 3.5rem 5rem; }
+  @media (min-width: 900px) { .two { grid-template-columns: 1fr 1fr; } }
+  .two h2 { margin-bottom: 1.5rem; }
+  h3 { margin-bottom: 1rem; }
+  .outcome { margin-top: 1.5rem; padding-top: 1.5rem; border-top: 2px solid var(--ink); font: 500 1.5rem/1.35 var(--head); }
+</style>
